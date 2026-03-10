@@ -1,0 +1,140 @@
+
+====================================
+Player 1 evaluating
+
+--- CURRENT ROUTES ---
+Player 1: 1 2 4 10 11 1 | Cost: 68.7367 | Load: 4 | Utility: 402.07
+Player 2: 1 8 9 6 1 | Cost: 126.404 | Load: 3 | Utility: 293.071
+Player 3: 1 7 5 3 1 | Cost: 125.373 | Load: 3 | Utility: 292.04
+----------------------
+  Testing MOVE city 8 from Player 2 -> newU = 984.128
+  Testing MOVE city 9 from Player 2 -> newU = 904.07
+  Testing MOVE city 6 from Player 2 -> newU = 902.07
+  Testing SWAP 2 <-> 8 with Player 2 -> newU = 464.129
+  Testing SWAP 2 <-> 9 with Player 2 -> newU = 390.425
+  Testing SWAP 2 <-> 6 with Player 2 -> newU = 389.973
+  Testing SWAP 4 <-> 8 with Player 2 -> newU = 478.303
+  Testing SWAP 4 <-> 9 with Player 2 -> newU = 384.07
+  Testing SWAP 4 <-> 6 with Player 2 -> newU = 384.065
+  Testing SWAP 10 <-> 8 with Player 2 -> newU = 478.707
+  Testing SWAP 10 <-> 9 with Player 2 -> newU = 402.07
+  Testing SWAP 10 <-> 6 with Player 2 -> newU = 401.618
+  Testing SWAP 11 <-> 8 with Player 2 -> newU = 483.747
+  Testing SWAP 11 <-> 9 with Player 2 -> newU = 403.689
+  Testing SWAP 11 <-> 6 with Player 2 -> newU = 402.07
+  Testing MOVE city 7 from Player 3 -> newU = 964.532
+  Testing MOVE city 5 from Player 3 -> newU = 902.07
+  Testing MOVE city 3 from Player 3 -> newU = 922.07
+  Testing SWAP 2 <-> 7 with Player 3 -> newU = 464.129
+  Testing SWAP 2 <-> 5 with Player 3 -> newU = 389.973
+  Testing SWAP 2 <-> 3 with Player 3 -> newU = 402.07
+  Testing SWAP 4 <-> 7 with Player 3 -> newU = 446.527
+  Testing SWAP 4 <-> 5 with Player 3 -> newU = 384.065
+  Testing SWAP 4 <-> 3 with Player 3 -> newU = 402.07
+  Testing SWAP 10 <-> 7 with Player 3 -> newU = 464.08
+  Testing SWAP 10 <-> 5 with Player 3 -> newU = 401.618
+  Testing SWAP 10 <-> 3 with Player 3 -> newU = 421.617
+  Testing SWAP 11 <-> 7 with Player 3 -> newU = 464.151
+  Testing SWAP 11 <-> 5 with Player 3 -> newU = 402.07
+  Testing SWAP 11 <-> 3 with Player 3 -> newU = 419.694
+
+>> APPLYING BEST ACTION
+After Action:
+
+--- CURRENT ROUTES ---
+Player 1: 1 2 11 6 10 1 | Cost: 50.7314 | Load: 4 | Utility: 384.065
+Player 2: 1 8 4 9 1 | Cost: 130.414 | Load: 3 | Utility: 297.081
+Player 3: 1 7 5 3 1 | Cost: 125.373 | Load: 3 | Utility: 292.04
+----------------------
+
+====================================
+Player 2 evaluating
+
+--- CURRENT ROUTES ---
+Player 1: 1 2 11 6 10 1 | Cost: 50.7314 | Load: 4 | Utility: 384.065
+Player 2: 1 8 4 9 1 | Cost: 130.414 | Load: 3 | Utility: 297.081
+Player 3: 1 7 5 3 1 | Cost: 125.373 | Load: 3 | Utility: 292.04
+----------------------
+  Testing MOVE city 2 from Player 1 -> newU = 481.752
+  Testing MOVE city 11 from Player 1 -> newU = 464.128
+  Testing MOVE city 6 from Player 1 -> newU = 464.129
+  Testing MOVE city 10 from Player 1 -> newU = 465.747
+  Testing SWAP 8 <-> 2 with Player 1 -> newU = 235.022
+  Testing SWAP 8 <-> 11 with Player 1 -> newU = 223.306
+  Testing SWAP 8 <-> 6 with Player 1 -> newU = 223.306
+  Testing SWAP 8 <-> 10 with Player 1 -> newU = 223.377
+  Testing SWAP 4 <-> 2 with Player 1 -> newU = 310.694
+  Testing SWAP 4 <-> 11 with Player 1 -> newU = 293.07
+  Testing SWAP 4 <-> 6 with Player 1 -> newU = 293.071
+  Testing SWAP 4 <-> 10 with Player 1 -> newU = 293.255
+  Testing SWAP 9 <-> 2 with Player 1 -> newU = 308.725
+  Testing SWAP 9 <-> 11 with Player 1 -> newU = 297.01
+  Testing SWAP 9 <-> 6 with Player 1 -> newU = 297.01
+  Testing SWAP 9 <-> 10 with Player 1 -> newU = 297.081
+  Testing MOVE city 7 from Player 3 -> newU = 539.823
+  Testing MOVE city 5 from Player 3 -> newU = 464.128
+  Testing MOVE city 3 from Player 3 -> newU = 464.151
+  Testing SWAP 8 <-> 7 with Player 3 -> newU = 297.081
+  Testing SWAP 8 <-> 5 with Player 3 -> newU = 223.306
+  Testing SWAP 8 <-> 3 with Player 3 -> newU = 235.022
+  Testing SWAP 4 <-> 7 with Player 3 -> newU = 368.765
+  Testing SWAP 4 <-> 5 with Player 3 -> newU = 293.071
+  Testing SWAP 4 <-> 3 with Player 3 -> newU = 293.093
+  Testing SWAP 9 <-> 7 with Player 3 -> newU = 370.784
+  Testing SWAP 9 <-> 5 with Player 3 -> newU = 297.01
+  Testing SWAP 9 <-> 3 with Player 3 -> newU = 297.413
+
+>> APPLYING BEST ACTION
+After Action:
+
+--- CURRENT ROUTES ---
+Player 1: 1 2 11 6 10 1 | Cost: 50.7314 | Load: 4 | Utility: 384.065
+Player 2: 1 5 4 9 1 | Cost: 56.6395 | Load: 3 | Utility: 223.306
+Player 3: 1 7 8 3 1 | Cost: 202.462 | Load: 3 | Utility: 369.129
+----------------------
+
+====================================
+Player 3 evaluating
+
+--- CURRENT ROUTES ---
+Player 1: 1 2 11 6 10 1 | Cost: 50.7314 | Load: 4 | Utility: 384.065
+Player 2: 1 5 4 9 1 | Cost: 56.6395 | Load: 3 | Utility: 223.306
+Player 3: 1 7 8 3 1 | Cost: 202.462 | Load: 3 | Utility: 369.129
+----------------------
+  Testing MOVE city 2 from Player 1 -> newU = 537.854
+  Testing MOVE city 11 from Player 1 -> newU = 535.795
+  Testing MOVE city 6 from Player 1 -> newU = 535.795
+  Testing MOVE city 10 from Player 1 -> newU = 535.795
+  Testing SWAP 7 <-> 2 with Player 1 -> newU = 308.725
+  Testing SWAP 7 <-> 11 with Player 1 -> newU = 292.04
+  Testing SWAP 7 <-> 6 with Player 1 -> newU = 292.04
+  Testing SWAP 7 <-> 10 with Player 1 -> newU = 291.659
+  Testing SWAP 8 <-> 2 with Player 1 -> newU = 297.413
+  Testing SWAP 8 <-> 11 with Player 1 -> newU = 292.04
+  Testing SWAP 8 <-> 6 with Player 1 -> newU = 292.04
+  Testing SWAP 8 <-> 10 with Player 1 -> newU = 292.492
+  Testing SWAP 3 <-> 2 with Player 1 -> newU = 370.784
+  Testing SWAP 3 <-> 11 with Player 1 -> newU = 368.725
+  Testing SWAP 3 <-> 6 with Player 1 -> newU = 368.725
+  Testing SWAP 3 <-> 10 with Player 1 -> newU = 368.725
+  Testing MOVE city 5 from Player 2 -> newU = 535.795
+  Testing MOVE city 4 from Player 2 -> newU = 537.854
+  Testing MOVE city 9 from Player 2 -> newU = 535.835
+  Testing SWAP 7 <-> 5 with Player 2 -> newU = 292.04
+  Testing SWAP 7 <-> 4 with Player 2 -> newU = 297.413
+  Testing SWAP 7 <-> 9 with Player 2 -> newU = 293.093
+  Testing SWAP 8 <-> 5 with Player 2 -> newU = 292.04
+  Testing SWAP 8 <-> 4 with Player 2 -> newU = 308.725
+  Testing SWAP 8 <-> 9 with Player 2 -> newU = 293.093
+  Testing SWAP 3 <-> 5 with Player 2 -> newU = 368.725
+  Testing SWAP 3 <-> 4 with Player 2 -> newU = 370.784
+  Testing SWAP 3 <-> 9 with Player 2 -> newU = 368.765
+
+>> APPLYING BEST ACTION
+After Action:
+
+--- CURRENT ROUTES ---
+Player 1: 1 7 2 11 6 1 | Cost: 110.747 | Load: 4 | Utility: 444.08
+Player 2: 1 5 4 9 1 | Cost: 56.6395 | Load: 3 | Utility: 223.306
+Player 3: 1 10 8 3 1 | Cost: 124.992 | Load: 3 | Utility: 291.659
+----------------------

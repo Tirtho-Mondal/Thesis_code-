@@ -8,6 +8,7 @@
 #include <random>
 #include <ctime>
 #include <sstream>
+#include <numeric>
 
 using namespace std;
 
@@ -22,7 +23,7 @@ vector<vector<double>> distMat;
 double euclid(const City& a, const City& b) {
     double dx = a.x - b.x;
     double dy = a.y - b.y;
-    return sqrt(dx*dx + dy*dy); // NO ROUNDING
+    return sqrt(dx*dx + dy*dy);
 }
 
 void readTSPLIB(const string& file) {
@@ -35,7 +36,6 @@ void readTSPLIB(const string& file) {
     string line;
     while (getline(in, line)) {
         if (line.find("DIMENSION") != string::npos) {
-            // Works for "DIMENSION: 51" or "DIMENSION : 51"
             for (char& c : line) if (c == ':') c = ' ';
             string tmp;
             stringstream ss(line);
@@ -68,7 +68,13 @@ double tourLength(const vector<int>& tour) {
     return len;
 }
 
-// Pick randomly among the k nearest unused neighbors
+int randomK(int N, mt19937& rng) {
+    int maxK = max(2, (int)sqrt((double)N));
+    maxK = min(maxK, N - 1);
+    uniform_int_distribution<int> kd(2, maxK);
+    return kd(rng);
+}
+
 vector<int> randomizedNN(int start, int k, mt19937& rng) {
     vector<int> tour;
     tour.reserve(N);
@@ -84,15 +90,21 @@ vector<int> randomizedNN(int start, int k, mt19937& rng) {
     for (int step = 1; step < N; step++) {
         cand.clear();
         for (int j = 0; j < N; j++)
-            if (!used[j]) cand.push_back({distMat[cur][j], j});
+            if (!used[j])
+                cand.push_back({distMat[cur][j], j});
 
         int take = min(k, (int)cand.size());
+
         nth_element(cand.begin(), cand.begin() + (take - 1), cand.end(),
-                    [](auto& p1, auto& p2){ return p1.first < p2.first; });
+                    [](const pair<double,int>& a, const pair<double,int>& b) {
+                        return a.first < b.first;
+                    });
+
         cand.resize(take);
-        // optional: sort among the k-nearest so distribution is stable
         sort(cand.begin(), cand.end(),
-             [](auto& p1, auto& p2){ return p1.first < p2.first; });
+             [](const pair<double,int>& a, const pair<double,int>& b) {
+                 return a.first < b.first;
+             });
 
         uniform_int_distribution<int> pick(0, take - 1);
         int nxt = cand[pick(rng)].second;
@@ -105,7 +117,6 @@ vector<int> randomizedNN(int start, int k, mt19937& rng) {
     return tour;
 }
 
-// 2-opt with first-improvement (faster, helps more iterations)
 void twoOpt(vector<int>& tour) {
     const double EPS = 1e-12;
     bool improved = true;
@@ -126,38 +137,33 @@ void twoOpt(vector<int>& tour) {
 
                 if (after + EPS < before) {
                     reverse(tour.begin() + i, tour.begin() + j + 1);
-                    improved = true; // restart scan
+                    improved = true;
                 }
             }
         }
     }
 }
 
-// Double-bridge kick: classic ILS perturbation for TSP
 void doubleBridgeKick(vector<int>& tour, mt19937& rng) {
     if (N < 8) return;
 
     uniform_int_distribution<int> dist(1, N - 2);
 
-    int a = dist(rng);
-    int b = dist(rng);
-    int c = dist(rng);
-    int d = dist(rng);
+    int a = dist(rng), b = dist(rng), c = dist(rng), d = dist(rng);
 
     vector<int> cuts = {a, b, c, d};
     sort(cuts.begin(), cuts.end());
     a = cuts[0]; b = cuts[1]; c = cuts[2]; d = cuts[3];
 
-    // segments: [0,a) [a,b) [b,c) [c,d) [d,N)
     vector<int> p1(tour.begin(), tour.begin() + a);
     vector<int> p2(tour.begin() + a, tour.begin() + b);
     vector<int> p3(tour.begin() + b, tour.begin() + c);
     vector<int> p4(tour.begin() + c, tour.begin() + d);
     vector<int> p5(tour.begin() + d, tour.end());
 
-    // recombine in a non-trivial way (one standard pattern)
     vector<int> out;
     out.reserve(N);
+
     out.insert(out.end(), p1.begin(), p1.end());
     out.insert(out.end(), p3.begin(), p3.end());
     out.insert(out.end(), p2.begin(), p2.end());
@@ -167,8 +173,30 @@ void doubleBridgeKick(vector<int>& tour, mt19937& rng) {
     tour.swap(out);
 }
 
+double exactSolve(vector<int>& bestTour) {
+    vector<int> perm(N);
+    iota(perm.begin(), perm.end(), 0);
+
+    double best = numeric_limits<double>::infinity();
+
+    do {
+        double len = tourLength(perm);
+        if (len < best) {
+            best = len;
+            bestTour = perm;
+        }
+    } while (next_permutation(perm.begin() + 1, perm.end()));
+
+    return best;
+}
+
+static void printTour1Based(ostream& os, const vector<int>& tour) {
+    for (int i = 0; i < (int)tour.size(); i++) os << (tour[i] + 1) << " ";
+    os << (tour[0] + 1);
+}
+
 int main() {
-    readTSPLIB("eil51.tsp");
+    readTSPLIB("burma14.tsp");   // Change file if needed
 
     mt19937 rng((unsigned)time(nullptr));
     uniform_int_distribution<int> startDist(0, N - 1);
@@ -176,43 +204,68 @@ int main() {
     vector<int> bestTour;
     double bestLen = numeric_limits<double>::infinity();
 
-    const int ITER = 500;
-    const int K = 6;             // randomized NN breadth
-    const int KICKS_PER_START = 5; // local escapes per start
+    ofstream log("all_iterations.txt");
+    if (!log) {
+        cerr << "Cannot create output file all_iterations.txt\n";
+        return 1;
+    }
+    log.setf(std::ios::fixed);
+    log.precision(10);
 
-    for (int it = 1; it <= ITER; it++) {
-        int start = startDist(rng);
+    if (N <= 9) {
+        bestLen = exactSolve(bestTour);
 
-        // build a decent starting point
-        vector<int> cur = randomizedNN(start, K, rng);
-        twoOpt(cur);
+        log << "Exact best length: " << bestLen << "\n";
+        log << "Exact best route: ";
+        printTour1Based(log, bestTour);
+        log << "\n";
 
-        // ILS loop: kick + re-opt
-        for (int k = 0; k < KICKS_PER_START; k++) {
-            vector<int> tmp = cur;
-            doubleBridgeKick(tmp, rng);
-            twoOpt(tmp);
+    } else {
+        const int ITER = 5000;
+        const int KICKS_PER_START = 5;
 
-            if (tourLength(tmp) < tourLength(cur))
-                cur.swap(tmp);
-        }
+        for (int it = 1; it <= ITER; it++) {
+            int start = startDist(rng);
+            int kNow = randomK(N, rng);
 
-        double len = tourLength(cur);
+            vector<int> cur = randomizedNN(start, kNow, rng);
+            twoOpt(cur);
+            double curLen = tourLength(cur);
 
-        if (len < bestLen) {
-            bestLen = len;
-            bestTour = cur;
-            cout << "Iter " << it << " new best = " << bestLen << "\n";
+            for (int k = 0; k < KICKS_PER_START; k++) {
+                vector<int> tmp = cur;
+                doubleBridgeKick(tmp, rng);
+                twoOpt(tmp);
+
+                double tmpLen = tourLength(tmp);
+                if (tmpLen < curLen) {
+                    cur.swap(tmp);
+                    curLen = tmpLen;
+                }
+            }
+
+            // ✅ LOG THIS ITERATION SOLUTION
+            log << "Iter " << it << " | k=" << kNow << " | len=" << curLen << " | tour: ";
+            printTour1Based(log, cur);
+            log << "\n";
+
+            // ✅ TRACK GLOBAL BEST
+            if (curLen < bestLen) {
+                bestLen = curLen;
+                bestTour = cur;
+            }
         }
     }
 
-    cout << "\n===== FINAL BEST (double precision metric) =====\n";
+    cout << "\n===== FINAL BEST =====\n";
     cout.setf(std::ios::fixed);
     cout.precision(10);
+
     cout << "Best Tour Length: " << bestLen << "\n";
     cout << "Route (1-based):\n";
-    for (int i = 0; i < N; i++) cout << bestTour[i] + 1 << " ";
-    cout << bestTour[0] + 1 << "\n";
+    printTour1Based(cout, bestTour);
+    cout << "\n";
 
+    cout << "\nSaved all iteration solutions to: all_iterations.txt\n";
     return 0;
 }
